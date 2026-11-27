@@ -3,41 +3,69 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#100b22">
-  <meta name="description" content="NOVA Casino – leikkirahalla pelattava kasinodemo.">
-  <title>NOVA Casino — pelaa omassa universumissasi</title>
+  <meta name="theme-color" content="#10171b">
+  <meta name="description" content="NOVA Casino – seitsemän pelattavaa kasinopeliä leikkikrediiteillä.">
+  <title>NOVA Casino — peliaula</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
   <header class="topbar">
-    <a class="brand" href="#alku" aria-label="NOVA Casino, etusivu"><span class="brand-mark">✦</span><span>NOVA<span class="brand-light">CASINO</span></span></a>
-    <nav class="nav" aria-label="Päävalikko"><a href="#pelit">Pelit</a><a href="#uutuus">Uutuus</a><a href="#tietoa">Tietoa</a></nav>
-    <div class="header-actions"><div class="balance hidden" id="balancePill"><span class="balance-icon">✦</span><span id="balanceText">1 000</span><small>krediittiä</small></div><button class="button button-ghost" id="accountButton">Kirjaudu</button></div>
+    <div class="topbar-inner wrap">
+      <a class="brand" href="#alku" aria-label="NOVA Casino, etusivu"><span class="brand-mark">N</span><span>NOVA<span class="brand-light">CASINO</span></span></a>
+      <nav class="nav" aria-label="Päävalikko"><a href="#pelit" class="current">Pelit</a><a href="#blackjack-card">Blackjack</a><a href="#slots-card">Yksikätinen</a><a href="#tietoa">Tietoa</a></nav>
+      <div class="header-actions"><div class="balance hidden" id="balancePill"><span class="balance-icon" aria-hidden="true">●</span><span id="balanceText">1 000</span><small>krediittiä</small></div><button class="button button-ghost" id="accountButton">Kirjaudu</button></div>
+    </div>
   </header>
 
   <main id="alku">
-    <section class="hero wrap">
-      <div class="hero-copy"><div class="eyebrow"><span class="dot"></span> PELIDEMO <span class="eyebrow-line"></span> VAIN LEIKKIRAHAA</div><h1>Oma peli.<br><em>Oma universumi.</em></h1><p>Nauti kasinoklassikoista ja kokeile uutta muistipeliä, jossa tarkkaavaisuus ratkaisee. Kaikki pelit toimivat leikkikrediiteillä.</p><div class="hero-actions"><a class="button button-primary" href="#pelit">Tutustu peleihin <span aria-hidden="true">✦</span></a><button class="button button-outline" id="heroLogin">Aloita pelaaminen</button></div><div class="hero-facts"><div><strong>7</strong><span>pelattavaa peliä</span></div><div><strong>0 €</strong><span>oikeaa rahaa</span></div><div><strong>∞</strong><span>hauskoja hetkiä</span></div></div></div>
-      <div class="hero-art" aria-hidden="true"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="art-glow"></div><div class="art-card art-card-left"><span>♠</span><b>A</b></div><div class="art-chip chip-back">✦</div><div class="art-chip chip-front">N</div><div class="art-card art-card-right"><span>7</span><b>♥</b></div><div class="spark spark-one">✧</div><div class="spark spark-two">✦</div><div class="spark spark-three">✧</div></div>
-    </section>
-    <section class="ticker" aria-label="Pelisivuston ominaisuudet"><div class="ticker-inner"><span>✦ &nbsp; PELAA OMAAN TAHTIIN</span><span>✧ &nbsp; KLASSIKOT JA UUTUUS</span><span>✦ &nbsp; VAIN LEIKKIKREDIITIT</span><span>✧ &nbsp; EI OIKEAN RAHAN PANOKSIA</span></div></section>
-    <section class="games-section wrap" id="pelit"><div class="section-heading"><div><div class="kicker">PELIKIRJASTO <span></span> 01 / 02</div><h2>Valitse oma <em>pelisi.</em></h2><p>Seitsemän erilaista tapaa viihtyä. Valitse klassikko tai testaa jotain uutta.</p></div><div class="games-count">07 <small>PELIÄ</small></div></div><div class="filter-row" role="group" aria-label="Suodata pelejä"><button class="filter active" data-filter="all">Kaikki pelit</button><button class="filter" data-filter="classic">Klassikot</button><button class="filter" data-filter="new">Uutuudet</button></div><div class="game-grid" id="gameGrid">
-      <button class="game-card card-slot" data-game="slots" data-category="classic"><span class="game-category">KOLIKKOPELI</span><span class="card-visual slot-visual">7 <i>✦</i> 7</span><span class="card-bottom"><span><strong>Neon Slots</strong><small>Pyöräytä voitto esiin</small></span><span class="round-arrow">↗</span></span></button>
-      <button class="game-card card-roulette" data-game="roulette" data-category="classic"><span class="game-category">PÖYTÄPELI</span><span class="card-visual roulette-visual"><span class="roulette-wheel"><b>✦</b></span></span><span class="card-bottom"><span><strong>Roulette</strong><small>Punainen, musta vai numero?</small></span><span class="round-arrow">↗</span></span></button>
-      <button class="game-card card-blackjack" data-game="blackjack" data-category="classic"><span class="game-category">KORTTIPELI</span><span class="card-visual blackjack-visual"><i>A<br>♠</i><i>J<br>♥</i></span><span class="card-bottom"><span><strong>Blackjack</strong><small>Tähtää lukuun 21</small></span><span class="round-arrow">↗</span></span></button>
-      <button class="game-card card-dice" data-game="dice" data-category="classic"><span class="game-category">NOPPAPELI</span><span class="card-visual dice-visual"><span>⚄</span><span>⚅</span></span><span class="card-bottom"><span><strong>Dice Duel</strong><small>Arvaa summan suunta</small></span><span class="round-arrow">↗</span></span></button>
-      <button class="game-card card-hilo" data-game="hilo" data-category="new"><span class="game-category">KORTTIHAASTE</span><span class="card-visual blackjack-visual"><i>Q<br>♥</i><i>K<br>♠</i></span><span class="card-bottom"><span><strong>Korkeampi vai matalampi</strong><small>Rakenna putki ja lunasta</small></span><span class="round-arrow">↗</span></span></button>
-      <button class="game-card card-treasure" data-game="treasure" data-category="new"><span class="game-category">ONNENPELI</span><span class="card-visual treasure-visual">✦ <i>◆</i> ✦</span><span class="card-bottom"><span><strong>Aarrejahti</strong><small>Valitse yksi kolmesta arkusta</small></span><span class="round-arrow">↗</span></span></button>
-      <button class="game-card card-memory" data-game="memory" data-category="new" id="uutuus"><span class="game-category">✦ NOVA ORIGINAL</span><span class="card-visual memory-visual"><i>✦</i><i>◆</i><i>●</i><i>✚</i></span><span class="card-bottom"><span><strong>Muistitähti</strong><small>Muista kuvio, voita taidolla</small></span><span class="round-arrow">↗</span></span></button>
-    </div></section>
-    <section class="feature wrap"><div class="feature-art"><div class="feature-halo"></div><span class="feature-symbol">✦</span><span class="feature-float f1">◆</span><span class="feature-float f2">●</span><span class="feature-float f3">✚</span></div><div class="feature-copy"><div class="kicker">NOVA ORIGINAL <span></span> 02 / 02</div><h2>Onni kohtaa<br><em>muistin.</em></h2><p>Muistitähti näyttää sinulle symbolisarjan. Paina se mieleen, toista järjestys ja etene tasolta toiselle. Tässä pelissä keskittymiselläsi on väliä.</p><button class="button button-primary" data-open-game="memory">Kokeile Muistitähteä <span aria-hidden="true">✦</span></button></div></section>
-    <section class="info wrap" id="tietoa"><div><span class="info-icon">◈</span><h3>Vain leikkirahaa</h3><p>Krediiteillä ei ole rahallista arvoa. Niitä ei voi ostaa, myydä tai lunastaa.</p></div><div><span class="info-icon">◎</span><h3>Omaan käyttöön</h3><p>Tilisi ja pelisaldosi säilyvät vain tässä selaimessa tässä demoversiossa.</p></div><div><span class="info-icon">✧</span><h3>Pelaa kevyesti</h3><p>Sulje peli koska tahansa. Päivitä demo­saldosi tilivalikosta, kun haluat aloittaa alusta.</p></div></section>
-  </main>
-  <footer class="footer wrap"><a class="brand" href="#alku"><span class="brand-mark">✦</span><span>NOVA<span class="brand-light">CASINO</span></span></a><span>Leikkirahademo · Ei oikean rahan pelaamista</span><span>© 2026 NOVA</span></footer>
+    <div class="demo-bar"><div class="wrap"><span class="demo-led"></span> NOVA ON PELATTAVA DEMO <span class="demo-separator"></span> Vain leikkikrediittejä, ei oikean rahan panoksia</div></div>
 
-  <div class="overlay hidden" id="authOverlay" role="presentation"><div class="dialog auth-dialog" role="dialog" aria-modal="true" aria-labelledby="authTitle"><button class="close" data-close="auth" aria-label="Sulje">×</button><div class="dialog-emblem">✦</div><h2 id="authTitle">Tervetuloa NOVAan</h2><p class="dialog-sub">Kirjaudu sisään ja astu peliuniversumiin.</p><div class="tabs" role="tablist"><button class="tab active" id="loginTab" role="tab" aria-selected="true">Kirjaudu</button><button class="tab" id="registerTab" role="tab" aria-selected="false">Rekisteröidy</button></div><form id="authForm"><label for="username">Käyttäjätunnus</label><input id="username" name="username" autocomplete="username" required minlength="3" maxlength="24" placeholder="Käyttäjätunnus"><label for="password">Salasana</label><input id="password" name="password" type="password" autocomplete="current-password" required minlength="4" placeholder="Salasana"><label for="passwordConfirm" class="register-only hidden">Vahvista salasana</label><input id="passwordConfirm" class="register-only hidden" type="password" autocomplete="new-password" placeholder="Salasana uudelleen"><p class="form-error hidden" id="authError" role="alert"></p><button class="button button-primary full" type="submit" id="authSubmit">Kirjaudu sisään</button></form><p class="auth-note">Demo: tunnus <code>admin</code>, salasana <code>admin</code>. Rekisteröinti tallentuu vain tähän selaimeen.</p></div></div>
-  <div class="overlay hidden" id="gameOverlay" role="presentation"><div class="dialog game-dialog" role="dialog" aria-modal="true" aria-labelledby="gameTitle"><div class="game-head"><div><span class="kicker">NOVA CASINO / PELI</span><h2 id="gameTitle">Peli</h2></div><button class="close" data-close="game" aria-label="Sulje peli">×</button></div><div class="game-balance">Saldo <strong id="gameBalance">1 000</strong> ✦</div><div id="gameContent"></div></div></div>
+    <section class="hero wrap" aria-label="Tervetuloa peliaulaan">
+      <div class="hero-panel">
+        <div class="hero-copy">
+          <span class="eyebrow">PELAAMINEN ALKAA TÄSTÄ</span>
+          <h1>Kasinopelejä.<br><span>Omassa tahdissa.</span></h1>
+          <p>Blackjack, yksikätinen ja viisi muuta pelattavaa peliä. Kirjaudu sisään ja aloita 1 000 leikkikrediitillä.</p>
+          <div class="hero-actions"><button class="button button-primary" data-open-game="blackjack">Pelaa blackjackia</button><button class="button button-outline" data-open-game="slots">Kokeile yksikätistä</button></div>
+          <div class="hero-facts"><span><b>07</b> pelattavaa peliä</span><span><b>0 €</b> oikeaa rahaa</span></div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="hero-table-line"></div>
+          <div class="hero-table-title">BLACKJACK <small>PAYS 3 TO 2</small></div>
+          <div class="hero-card hero-card-left"><span>A<small>♠</small></span><b>♠</b><span class="reverse">A<small>♠</small></span></div>
+          <div class="hero-card hero-card-right"><span>K<small>♠</small></span><b>♠</b><span class="reverse">K<small>♠</small></span></div>
+          <div class="hero-chip-stack stack-one"><span></span><span></span><span></span><strong>100</strong></div>
+          <div class="hero-chip-stack stack-two"><span></span><span></span><strong>25</strong></div>
+          <div class="hero-table-caption">21 · NATURAL BLACKJACK</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="games-section wrap" id="pelit">
+      <div class="section-heading"><div><span class="eyebrow">NOVA / PELIAULA</span><h2>Valitse peli</h2><p>Suosikit ja uutuudet samassa peliaulassa.</p></div><span class="games-count">7 peliä</span></div>
+      <div class="filter-row" role="group" aria-label="Suodata pelejä"><button class="filter active" data-filter="all">Kaikki pelit</button><button class="filter" data-filter="classic">Klassikot</button><button class="filter" data-filter="new">Uutuudet</button></div>
+      <div class="game-grid" id="gameGrid">
+        <button class="game-card card-blackjack" id="blackjack-card" data-game="blackjack" data-category="classic"><span class="game-category">PÖYTÄPELI</span><span class="card-visual blackjack-visual"><i><span>A<small>♠</small></span><b>♠</b></i><i><span>J<small>♥</small></span><b>♥</b></i></span><span class="card-bottom"><strong>Blackjack</strong><small>Pelaa jakajaa vastaan · 21</small></span></button>
+        <button class="game-card card-slot" id="slots-card" data-game="slots" data-category="classic"><span class="game-category">AUTOMAATTI</span><span class="card-visual slot-visual"><span class="slot-window"><i>7</i><i>BAR</i><i>7</i></span></span><span class="card-bottom"><strong>Yksikätinen</strong><small>Kolme rullaa · pyöräytä</small></span></button>
+        <button class="game-card card-roulette" data-game="roulette" data-category="classic"><span class="game-category">PÖYTÄPELI</span><span class="card-visual roulette-visual"><span class="roulette-wheel"><b>0</b></span></span><span class="card-bottom"><strong>Ruletti</strong><small>Väri, parillisuus tai numero</small></span></button>
+        <button class="game-card card-dice" data-game="dice" data-category="classic"><span class="game-category">NOPPAPELI</span><span class="card-visual dice-visual"><span>⚄</span><span>⚅</span></span><span class="card-bottom"><strong>Dice Duel</strong><small>Arvaa heiton summa</small></span></button>
+        <button class="game-card card-hilo" data-game="hilo" data-category="new"><span class="game-category">KORTTIPELI</span><span class="card-visual blackjack-visual"><i><span>Q<small>♥</small></span><b>♥</b></i><i><span>K<small>♠</small></span><b>♠</b></i></span><span class="card-bottom"><strong>Korkeampi vai matalampi</strong><small>Kasvata putkea, lunasta ajoissa</small></span></button>
+        <button class="game-card card-treasure" data-game="treasure" data-category="new"><span class="game-category">ONNENPELI</span><span class="card-visual treasure-visual"><span class="mini-chest"><b>◆</b></span><span class="mini-chest"><b>?</b></span><span class="mini-chest"><b>?</b></span></span><span class="card-bottom"><strong>Aarrejahti</strong><small>Valitse yksi kolmesta arkusta</small></span></button>
+        <button class="game-card card-memory" data-game="memory" data-category="new" id="uutuus"><span class="game-category">MUISTIPELI</span><span class="card-visual memory-visual"><i>◆</i><i>●</i><i>✚</i><i>◆</i></span><span class="card-bottom"><strong>Muistitähti</strong><small>Toista sarja kolmella tasolla</small></span></button>
+      </div>
+    </section>
+
+    <section class="feature wrap" aria-label="Pelaamisen tiedot">
+      <div class="feature-main"><span class="eyebrow">KLASSIKOT</span><h2>Blackjack vai yksikätinen?</h2><p>Kokeile rauhassa korttipöytää tai pyöräytä rullia. Jokainen kierros pelataan leikkikrediiteillä, ja saldon voi palauttaa milloin tahansa.</p></div>
+      <div class="feature-actions"><button class="button button-primary" data-open-game="blackjack">Blackjack-pöytään</button><button class="button button-outline" data-open-game="slots">Yksikätiseen</button></div>
+    </section>
+
+    <section class="info wrap" id="tietoa"><div><h3>Vain leikkirahaa</h3><p>Krediiteillä ei ole rahallista arvoa. Niitä ei voi ostaa, myydä tai lunastaa.</p></div><div><h3>Oma demotili</h3><p>Tili ja saldo tallentuvat vain käyttämääsi selaimeen.</p></div><div><h3>Aloita uudelleen</h3><p>Palauta 1 000 krediittiä tilivalikosta koska tahansa.</p></div></section>
+  </main>
+  <footer class="footer wrap"><a class="brand" href="#alku"><span class="brand-mark">N</span><span>NOVA<span class="brand-light">CASINO</span></span></a><span>Leikkirahademo · Ei oikean rahan pelaamista</span><span>© 2026 NOVA</span></footer>
+
+  <div class="overlay hidden" id="authOverlay" role="presentation"><div class="dialog auth-dialog" role="dialog" aria-modal="true" aria-labelledby="authTitle"><button class="close" data-close="auth" aria-label="Sulje">×</button><div class="dialog-emblem">N</div><h2 id="authTitle">Tervetuloa NOVAan</h2><p class="dialog-sub">Kirjaudu sisään ja aloita pelaaminen.</p><div class="tabs" role="tablist"><button class="tab active" id="loginTab" role="tab" aria-selected="true">Kirjaudu</button><button class="tab" id="registerTab" role="tab" aria-selected="false">Rekisteröidy</button></div><form id="authForm"><label for="username">Käyttäjätunnus</label><input id="username" name="username" autocomplete="username" required minlength="3" maxlength="24" placeholder="Käyttäjätunnus"><label for="password">Salasana</label><input id="password" name="password" type="password" autocomplete="current-password" required minlength="4" placeholder="Salasana"><label for="passwordConfirm" class="register-only hidden">Vahvista salasana</label><input id="passwordConfirm" class="register-only hidden" type="password" autocomplete="new-password" placeholder="Salasana uudelleen"><p class="form-error hidden" id="authError" role="alert"></p><button class="button button-primary full" type="submit" id="authSubmit">Kirjaudu sisään</button></form><p class="auth-note">Demo: tunnus <code>admin</code>, salasana <code>admin</code>. Rekisteröinti tallentuu vain tähän selaimeen.</p></div></div>
+  <div class="overlay hidden" id="gameOverlay" role="presentation"><div class="dialog game-dialog" role="dialog" aria-modal="true" aria-labelledby="gameTitle"><div class="game-head"><div><span class="eyebrow">NOVA / PELI</span><h2 id="gameTitle">Peli</h2></div><button class="close" data-close="game" aria-label="Sulje peli">×</button></div><div class="game-balance">Saldo <strong id="gameBalance">1 000</strong> krediittiä</div><div id="gameContent"></div></div></div>
   <div class="toast hidden" id="toast" role="status"></div>
   <script src="app.js"></script>
 </body>

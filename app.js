@@ -9,7 +9,7 @@
   if (!data.users || typeof data.users !== 'object') data = { users: {} };
   let current = sessionStorage.getItem('nova-session') || '';
   let activeGame = null, authMode = 'login', blackjack = null, memory = null, memoryTimer = null, toastTimer = null, roundTimer = null, roundInterval = null, busy = false, hilo = null, treasure = null;
-  const names = { slots: 'Neon Slots', roulette: 'Roulette', blackjack: 'Blackjack', dice: 'Dice Duel', memory: 'Muistitähti', hilo: 'Korkeampi vai matalampi', treasure: 'Aarrejahti' };
+  const names = { slots: 'Yksikätinen', roulette: 'Ruletti', blackjack: 'Blackjack', dice: 'Dice Duel', memory: 'Muistitähti', hilo: 'Korkeampi vai matalampi', treasure: 'Aarrejahti' };
   const save = () => localStorage.setItem(storeKey, JSON.stringify(data));
   const account = () => current === 'admin' ? (data.admin ||= { balance: 1000 }) : data.users[current];
   const validSession = () => current === 'admin' || !!data.users[current];
@@ -69,7 +69,6 @@
     $('#logout').onclick = () => { closeGame(); current = ''; sessionStorage.removeItem('nova-session'); menu.remove(); updateHeader(); toast('Kirjauduit ulos.'); };
   }
   $('#accountButton').addEventListener('click', accountMenu);
-  $('#heroLogin').addEventListener('click', () => current ? document.querySelector('#pelit').scrollIntoView({ behavior:'smooth' }) : openAuth());
   document.querySelectorAll('[data-close]').forEach(button => button.addEventListener('click', () => button.dataset.close === 'auth' ? closeAuth() : closeGame()));
   document.querySelectorAll('.overlay').forEach(overlay => overlay.addEventListener('click', e => { if (e.target === overlay) overlay.id === 'authOverlay' ? closeAuth() : closeGame(); }));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeAuth(); closeGame(); $('#accountMenu')?.remove(); } });
@@ -102,12 +101,12 @@
     if (!activeGame) return; updateHeader();
     const el = $('#gameContent');
     if (activeGame === 'slots') {
-      el.innerHTML = '<div class="game-stage slot-stage"><div class="machine-top">✦ NOVA · NEON SLOTS ✦</div><div class="payline"></div><div class="reels" id="reels"><span class="reel">✦</span><span class="reel">7</span><span class="reel">◆</span></div><div class="machine-lights">● ● ● ● ● ● ●</div></div>'+controls('','Pyöräytä')+'<p class="game-description">Kolme samaa: 5× panos · kaksi samaa: 1,5×. Katso kiekkojen pysähtymistä!</p>';
+      el.innerHTML = '<div class="game-stage slot-stage"><div class="machine-top">NOVA · YKSIKÄTINEN</div><div class="payline"></div><div class="reels" id="reels"><span class="reel">7</span><span class="reel bar">BAR</span><span class="reel">7</span></div><div class="machine-lights">● ● ● ● ● ● ●</div></div>'+controls('','Pyöräytä')+'<p class="game-description">Kolme samaa: 5× panos · kaksi samaa: 1,5×. Rullat pysähtyvät samaan voittolinjaan.</p>';
       $('#playButton').onclick=()=>{ if(busy)return; const n=stake();if(n===null)return;debit(n);
-  const symbols=['7','✦','◆','♥','♣','●'], result=Array.from({length:3},()=>symbols[rand(symbols.length)]);
+  const symbols=['7','BAR','◆','♥','♣','●'], result=Array.from({length:3},()=>symbols[rand(symbols.length)]);
         gameMessage('Kiekot pyörivät…');$('#reels').classList.add('spinning');
-        animateRound(1200,()=>{$('#reels').innerHTML=Array.from({length:3},()=>'<span class="reel">'+symbols[rand(6)]+'</span>').join('');},()=>{
-          $('#reels').classList.remove('spinning');$('#reels').innerHTML=result.map(x=>'<span class="reel land">'+x+'</span>').join('');
+        animateRound(1200,()=>{$('#reels').innerHTML=Array.from({length:3},()=>{const x=symbols[rand(6)];return '<span class="reel '+(x==='BAR'?'bar':'')+'">'+x+'</span>';}).join('');},()=>{
+          $('#reels').classList.remove('spinning');$('#reels').innerHTML=result.map(x=>'<span class="reel land '+(x==='BAR'?'bar':'')+'">'+x+'</span>').join('');
           const matches=new Set(result).size, won=matches===1?n*5:matches===2?Math.floor(n*1.5):0;
           if(won)credit(won);gameMessage(won?'✦ VOITTO! '+fmt(won)+' krediittiä':'Tällä kertaa ei osunut. Uusi pyöräytys?');
         });
