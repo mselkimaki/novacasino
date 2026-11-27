@@ -1,6 +1,6 @@
 # NOVA Casino
 
-Leikkirahalla pelattava staattinen kasinodemo. Pelit: Neon Slots, Roulette, Blackjack, Dice Duel ja Muistitähti.
+Leikkirahalla pelattava staattinen kasinodemo. Pelit: Neon Slots, Roulette, Blackjack, Dice Duel, Korkeampi vai matalampi, Aarrejahti ja Muistitähti.
 
 ## Demo
 
