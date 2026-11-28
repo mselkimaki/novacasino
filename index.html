@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#10171b">
+  <meta name="theme-color" content="#1b1028">
   <meta name="description" content="NOVA Casino – seitsemän pelattavaa kasinopeliä leikkikrediiteillä.">
   <title>NOVA Casino — peliaula</title>
   <link rel="stylesheet" href="styles.css">
@@ -12,22 +12,22 @@
   <header class="topbar">
     <div class="topbar-inner wrap">
       <a class="brand" href="#alku" aria-label="NOVA Casino, etusivu"><span class="brand-mark">N</span><span>NOVA<span class="brand-light">CASINO</span></span></a>
-      <nav class="nav" aria-label="Päävalikko"><a href="#pelit" class="current">Pelit</a><a href="#blackjack-card">Blackjack</a><a href="#slots-card">Yksikätinen</a><a href="#tietoa">Tietoa</a></nav>
-      <div class="header-actions"><div class="balance hidden" id="balancePill"><span class="balance-icon" aria-hidden="true">●</span><span id="balanceText">1 000</span><small>krediittiä</small></div><button class="button button-ghost" id="accountButton">Kirjaudu</button></div>
+      <nav class="nav" aria-label="Päävalikko"><a href="#vedonlyonti">Vedonlyönti</a><a href="#esports">E-urheilu</a><a href="#pelit" class="current">Kasino</a><a href="#pokeri">Pokeri</a><a href="#kampanjat">Kampanjat</a></nav>
+      <div class="header-actions"><div class="balance hidden" id="balancePill"><span class="balance-icon" aria-hidden="true">●</span><span id="balanceText">1 000</span><small>krediittiä</small></div><button class="button button-ghost" id="accountButton">Kirjaudu</button><button class="button button-primary" id="registerButton">Rekisteröidy</button></div>
     </div>
   </header>
 
   <main id="alku">
-    <div class="demo-bar"><div class="wrap"><span class="demo-led"></span> NOVA ON PELATTAVA DEMO <span class="demo-separator"></span> Vain leikkikrediittejä, ei oikean rahan panoksia</div></div>
+    <div class="demo-bar"><div class="wrap"><span class="demo-led"></span> PELATTAVA DEMO <span class="demo-separator"></span> Vain leikkikrediittejä · Ei maksuja tai oikean rahan vetoja <a href="#vastuullinen">Vastuullinen pelaaminen</a></div></div>
 
     <section class="hero wrap" aria-label="Tervetuloa peliaulaan">
       <div class="hero-panel">
         <div class="hero-copy">
-          <span class="eyebrow">PELAAMINEN ALKAA TÄSTÄ</span>
-          <h1>Kasinopelejä.<br><span>Omassa tahdissa.</span></h1>
-          <p>Blackjack, yksikätinen ja viisi muuta pelattavaa peliä. Kirjaudu sisään ja aloita 1 000 leikkikrediitillä.</p>
-          <div class="hero-actions"><button class="button button-primary" data-open-game="blackjack">Pelaa blackjackia</button><button class="button button-outline" data-open-game="slots">Kokeile yksikätistä</button></div>
-          <div class="hero-facts"><span><b>07</b> pelattavaa peliä</span><span><b>0 €</b> oikeaa rahaa</span></div>
+          <span class="eyebrow">NOVA CASINO / PELAA DEMONA</span>
+          <h1>Valot päälle.<br><span>Peli alkaa.</span></h1>
+          <p>Kahdeksan pelattavaa peliä, simuloitu vedonlyönti ja e-urheilu. Aloita 1 000 leikkikrediitillä, kokeile ja katso pelien säännöt ennen panosta.</p>
+          <div class="hero-actions"><button class="button button-primary" data-open-game="slots">Pyöräytä yksikätistä</button><a class="button button-outline" href="#pelit">Selaa pelejä</a></div>
+          <div class="hero-facts"><span><b>08</b> peliä</span><span><b>80 %</b> tuuripelien laskennallinen RTP-tavoite</span></div>
         </div>
         <div class="hero-art" aria-hidden="true">
           <div class="hero-table-line"></div>
@@ -42,7 +42,7 @@
     </section>
 
     <section class="games-section wrap" id="pelit">
-      <div class="section-heading"><div><span class="eyebrow">NOVA / PELIAULA</span><h2>Valitse peli</h2><p>Suosikit ja uutuudet samassa peliaulassa.</p></div><span class="games-count">7 peliä</span></div>
+      <div class="section-heading"><div><span class="eyebrow">NOVA / KASINO</span><h2>Valitse peli</h2><p>Värikäs kattaus tuuri- ja taitopelejä. Jokaisesta pelistä löydät säännöt ennen aloittamista.</p></div><span class="games-count">8 peliä</span></div>
       <div class="filter-row" role="group" aria-label="Suodata pelejä"><button class="filter active" data-filter="all">Kaikki pelit</button><button class="filter" data-filter="classic">Klassikot</button><button class="filter" data-filter="new">Uutuudet</button></div>
       <div class="game-grid" id="gameGrid">
         <button class="game-card card-blackjack" id="blackjack-card" data-game="blackjack" data-category="classic"><span class="game-category">PÖYTÄPELI</span><span class="card-visual blackjack-visual"><i><span>A<small>♠</small></span><b>♠</b></i><i><span>J<small>♥</small></span><b>♥</b></i></span><span class="card-bottom"><strong>Blackjack</strong><small>Pelaa jakajaa vastaan · 21</small></span></button>
@@ -52,20 +52,32 @@
         <button class="game-card card-hilo" data-game="hilo" data-category="new"><span class="game-category">KORTTIPELI</span><span class="card-visual blackjack-visual"><i><span>Q<small>♥</small></span><b>♥</b></i><i><span>K<small>♠</small></span><b>♠</b></i></span><span class="card-bottom"><strong>Korkeampi vai matalampi</strong><small>Kasvata putkea, lunasta ajoissa</small></span></button>
         <button class="game-card card-treasure" data-game="treasure" data-category="new"><span class="game-category">ONNENPELI</span><span class="card-visual treasure-visual"><span class="mini-chest"><b>◆</b></span><span class="mini-chest"><b>?</b></span><span class="mini-chest"><b>?</b></span></span><span class="card-bottom"><strong>Aarrejahti</strong><small>Valitse yksi kolmesta arkusta</small></span></button>
         <button class="game-card card-memory" data-game="memory" data-category="new" id="uutuus"><span class="game-category">MUISTIPELI</span><span class="card-visual memory-visual"><i>◆</i><i>●</i><i>✚</i><i>◆</i></span><span class="card-bottom"><strong>Muistitähti</strong><small>Toista sarja kolmella tasolla</small></span></button>
+        <button class="game-card card-poker" data-game="poker" data-category="new" id="pokeri"><span class="game-category">UUSI · KORTTIPELI</span><span class="card-visual poker-visual"><span>♠</span><b>ROYAL<br>DRAW</b><span>♥</span></span><span class="card-bottom"><strong>Videopokeri</strong><small>Pidä kortit ja vaihda loput</small></span></button>
       </div>
     </section>
 
-    <section class="feature wrap" aria-label="Pelaamisen tiedot">
-      <div class="feature-main"><span class="eyebrow">KLASSIKOT</span><h2>Blackjack vai yksikätinen?</h2><p>Kokeile rauhassa korttipöytää tai pyöräytä rullia. Jokainen kierros pelataan leikkikrediiteillä, ja saldon voi palauttaa milloin tahansa.</p></div>
-      <div class="feature-actions"><button class="button button-primary" data-open-game="blackjack">Blackjack-pöytään</button><button class="button button-outline" data-open-game="slots">Yksikätiseen</button></div>
+    <section class="hub-section wrap" id="vedonlyonti"><div class="section-heading"><div><span class="eyebrow">NOVA / SIMULOIDUT KOHTEET</span><h2>Vedonlyönti</h2><p>Kuvitteelliset ottelut, välitön arvonta ja leikkikrediittipanokset.</p></div></div>
+      <div class="bet-grid"><article class="bet-card"><div class="bet-card-head"><span>JALKAPALLO · DEMO</span><span>OTTELU 01</span></div><h3>Helsinki United <small>vs</small> Turku City</h3><p>Valitse tulos. Kohde ratkaistaan heti arvonnalla.</p><div class="odds-row"><button data-bet="football" data-outcome="home">1 <b>1,78</b></button><button data-bet="football" data-outcome="draw">X <b>2,67</b></button><button data-bet="football" data-outcome="away">2 <b>3,20</b></button></div></article>
+      <article class="bet-card" id="esports"><div class="bet-card-head"><span>E-URHEILU · DEMO</span><span>OTTELU 02</span></div><h3>Nova Wolves <small>vs</small> Pixel Five</h3><p>Virtuaalinen paras kolmesta -sarja. Tulos arvotaan.</p><div class="odds-row two"><button data-bet="esports" data-outcome="home">1 <b>1,60</b></button><button data-bet="esports" data-outcome="away">2 <b>1,60</b></button></div></article></div>
+      <p class="section-note">Nimet ja ottelut ovat keksittyjä. Kertoimien laskennallinen palautus on 80 %; yksittäinen veto voi hävitä kokonaan.</p>
     </section>
 
-    <section class="info wrap" id="tietoa"><div><h3>Vain leikkirahaa</h3><p>Krediiteillä ei ole rahallista arvoa. Niitä ei voi ostaa, myydä tai lunastaa.</p></div><div><h3>Oma demotili</h3><p>Tili ja saldo tallentuvat vain käyttämääsi selaimeen.</p></div><div><h3>Aloita uudelleen</h3><p>Palauta 1 000 krediittiä tilivalikosta koska tahansa.</p></div></section>
+    <section class="campaigns wrap" id="kampanjat"><div class="section-heading"><div><span class="eyebrow">NOVA / DEMOKAMPANJAT</span><h2>Kampanjat</h2></div></div><div class="campaign-grid"><article class="campaign-card"><span>TERVETULOA</span><h3>200 krediittiä lisää peliin</h3><p>Lunasta yksi ylimääräinen demokrediittipaketti tilillesi. Ei talletusta eikä kierrätysvaatimusta.</p><button class="button button-primary" id="claimBonus">Lunasta demobonus</button></article><article class="campaign-card campaign-alt"><span>KOKEILE UUTTA</span><h3>Videopokeri on täällä</h3><p>Viisi korttia, yksi vaihtokierros ja näkyvä voittotaulukko.</p><button class="button button-outline" data-open-game="poker">Avaa pokeri</button></article></div></section>
+
+    <section class="responsible wrap" id="vastuullinen"><div class="section-heading"><div><span class="eyebrow">PELAA OMAAN TAHTIIN</span><h2>Vastuullinen pelaaminen</h2><p>Leikkirahakin voi viedä aikaa. Seuraa pelaamistasi ja pidä tauko tarvittaessa.</p></div><span class="age-badge">18+</span></div>
+      <div class="responsible-grid"><article><h3>Esittely</h3><p>Tämä on selaimessa toimiva demo: krediittejä ei voi ostaa eikä vaihtaa rahaksi. 80 % on tuuripelien laskennallinen pitkän aikavälin palautustavoite, ei lupaus yksittäisestä pelisessiosta.</p></article><article><h3>Aseta rajoitukset</h3><p>Voit asettaa enimmäispanoksen kierrokselle ja päivän kokonaispanoksille.</p><form id="limitsForm"><label for="maxStake">Enimmäispanos / kierros</label><input id="maxStake" type="number" min="0" step="1" value="0"><label for="dailyLimit">Päivän panosraja</label><input id="dailyLimit" type="number" min="0" step="1" value="0"><small>0 = ei rajaa · asetukset koskevat tätä selainta</small><button class="button button-outline" type="submit">Tallenna rajat</button></form></article><article><h3>Pelaamisen hallinta</h3><p>Pidä 24 tunnin tauko. Tauko estää tässä selaimessa uusien pelikierrosten ja vetojen aloittamisen.</p><button class="button button-outline" id="coolOffButton">Pidä 24 tunnin tauko</button><p class="limit-status" id="limitStatus" role="status"></p></article><article><h3>Pelaamisen itsearviointi</h3><p>Jos rahapelaaminen mietityttää, Peluurin maksuttomat testit ja tuki auttavat tilanteen arvioinnissa.</p><a href="https://www.peluuri.fi/" target="_blank" rel="noopener noreferrer">Peluurin testit ja tuki ↗</a><p class="help-line">Auttava puhelin 0800 100 101</p></article></div>
+      <p class="section-note">Rajat ja tauko tallentuvat vain selaimeen. Demo ei ole valvottu rahapelipalvelu, eikä selainkohtainen esto korvaa oikean rahapelin estoja.</p>
+    </section>
+
+    <section class="info wrap" id="tietoa"><div><h3>Vain leikkirahaa</h3><p>Krediiteillä ei ole rahallista arvoa. Niitä ei voi ostaa, myydä tai lunastaa.</p></div><div><h3>Oma demotili</h3><p>Tili, saldo ja rajat tallentuvat vain käyttämääsi selaimeen.</p></div><div><h3>Aloita uudelleen</h3><p>Lisää demokrediittejä tilivalikosta. Krediittien lisääminen ei ole rahatalletus.</p></div></section>
   </main>
-  <footer class="footer wrap"><a class="brand" href="#alku"><span class="brand-mark">N</span><span>NOVA<span class="brand-light">CASINO</span></span></a><span>Leikkirahademo · Ei oikean rahan pelaamista</span><span>© 2026 NOVA</span></footer>
+  <footer class="footer wrap"><a class="brand" href="#alku"><span class="brand-mark">N</span><span>NOVA<span class="brand-light">CASINO</span></span></a><a href="#vastuullinen">Vastuullinen pelaaminen</a><button id="cookieSettings">Evästeasetukset</button><span>Leikkirahademo · 18+ · © 2026 NOVA</span></footer>
 
   <div class="overlay hidden" id="authOverlay" role="presentation"><div class="dialog auth-dialog" role="dialog" aria-modal="true" aria-labelledby="authTitle"><button class="close" data-close="auth" aria-label="Sulje">×</button><div class="dialog-emblem">N</div><h2 id="authTitle">Tervetuloa NOVAan</h2><p class="dialog-sub">Kirjaudu sisään ja aloita pelaaminen.</p><div class="tabs" role="tablist"><button class="tab active" id="loginTab" role="tab" aria-selected="true">Kirjaudu</button><button class="tab" id="registerTab" role="tab" aria-selected="false">Rekisteröidy</button></div><form id="authForm"><label for="username">Käyttäjätunnus</label><input id="username" name="username" autocomplete="username" required minlength="3" maxlength="24" placeholder="Käyttäjätunnus"><label for="password">Salasana</label><input id="password" name="password" type="password" autocomplete="current-password" required minlength="4" placeholder="Salasana"><label for="passwordConfirm" class="register-only hidden">Vahvista salasana</label><input id="passwordConfirm" class="register-only hidden" type="password" autocomplete="new-password" placeholder="Salasana uudelleen"><p class="form-error hidden" id="authError" role="alert"></p><button class="button button-primary full" type="submit" id="authSubmit">Kirjaudu sisään</button></form><p class="auth-note">Demo: tunnus <code>admin</code>, salasana <code>admin</code>. Rekisteröinti tallentuu vain tähän selaimeen.</p></div></div>
-  <div class="overlay hidden" id="gameOverlay" role="presentation"><div class="dialog game-dialog" role="dialog" aria-modal="true" aria-labelledby="gameTitle"><div class="game-head"><div><span class="eyebrow">NOVA / PELI</span><h2 id="gameTitle">Peli</h2></div><button class="close" data-close="game" aria-label="Sulje peli">×</button></div><div class="game-balance">Saldo <strong id="gameBalance">1 000</strong> krediittiä</div><div id="gameContent"></div></div></div>
+  <div class="overlay hidden" id="gameOverlay" role="presentation"><div class="dialog game-dialog" role="dialog" aria-modal="true" aria-labelledby="gameTitle"><div class="game-head"><div><span class="eyebrow">NOVA / PELI</span><h2 id="gameTitle">Peli</h2></div><button class="close" data-close="game" aria-label="Sulje peli">×</button></div><div class="game-balance">Saldo <strong id="gameBalance">1 000</strong> krediittiä</div><div id="gameContent"></div><button class="game-help-toggle" id="gameHelpToggle" aria-expanded="false">Näytä peliohjeet ja palautus</button><div class="game-help hidden" id="gameHelp"></div></div></div>
+  <div class="overlay hidden" id="betOverlay" role="presentation"><div class="dialog bet-dialog" role="dialog" aria-modal="true" aria-labelledby="betTitle"><button class="close" id="closeBet" aria-label="Sulje vetolipuke">×</button><span class="eyebrow">NOVA / DEMOVETO</span><h2 id="betTitle">Vetolipuke</h2><p id="betSelection"></p><label for="betStake">Panos · krediittiä</label><input id="betStake" type="number" min="1" step="1" value="20"><p id="betPotential"></p><button class="button button-primary" id="placeBet">Aseta demoveto</button><p class="game-message" id="betMessage" role="status"></p></div></div>
+  <div class="cookie-banner hidden" id="cookieBanner" role="dialog" aria-label="Evästeasetukset"><div><strong>Selaintiedot ja evästeet</strong><p>Välttämätön paikallinen tallennus pitää demotilin ja saldon muistissa. Valinnainen mukautus muistaa peliaulan suodattimen. Emme käytä analytiikkaa tai mainosevästeitä.</p></div><div class="cookie-actions"><button class="button button-outline" id="necessaryOnly">Vain välttämättömät</button><button class="button button-primary" id="acceptAll">Hyväksy kaikki</button><button class="cookie-link" id="openCookiePrefs">Asetukset</button></div></div>
+  <div class="overlay hidden" id="cookieOverlay" role="presentation"><div class="dialog cookie-dialog" role="dialog" aria-modal="true" aria-labelledby="cookieTitle"><button class="close" id="closeCookiePrefs" aria-label="Sulje evästeasetukset">×</button><h2 id="cookieTitle">Evästeasetukset</h2><p>Välttämätön paikallinen tallennus on aina käytössä demotiliä varten. NOVA ei aseta seurantaevästeitä.</p><label><input type="checkbox" checked disabled> Välttämättömät · aina käytössä</label><label><input type="checkbox" id="customizationCookie"> Mukautus · muista pelisuodatin</label><button class="button button-primary" id="saveCookiePrefs">Tallenna valinta</button></div></div>
   <div class="toast hidden" id="toast" role="status"></div>
   <script src="app.js"></script>
 </body>
