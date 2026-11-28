@@ -85,6 +85,7 @@
     document.querySelectorAll('.filter').forEach(b => b.classList.toggle('active', b === button));
     document.querySelectorAll('.game-card').forEach(card => card.classList.toggle('hidden', button.dataset.filter !== 'all' && card.dataset.category !== button.dataset.filter));
   }));
+  document.querySelector('a[href="#pokeri"]').addEventListener('click', () => document.querySelector('[data-filter="all"]').click());
   document.querySelectorAll('[data-game]').forEach(card => card.addEventListener('click', () => openGame(card.dataset.game)));
   document.querySelectorAll('[data-open-game]').forEach(button => button.addEventListener('click', () => openGame(button.dataset.openGame)));
   const gameHelp = {
